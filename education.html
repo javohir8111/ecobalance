@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ta'lim Platformasi - EcoBalance</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/education.css">
+</head>
+
+<body>
+    <header class="header">
+        <button onclick="location.href='index.html'" class="back-btn">← Bosh sahifa</button>
+        <div class="logo">📚 EcoBalance Academy</div>
+        <div class="user-level">
+            <span class="level-badge">Level 5</span>
+            <div class="xp-bar">
+                <div class="xp-fill" id="xpFill" style="width: 65%"></div>
+            </div>
+            <span class="xp-text">650/1000 XP</span>
+        </div>
+    </header>
+
+    <main class="education-container">
+        <!-- Hero Section -->
+        <section class="edu-hero">
+            <h1>🌍 Interaktiv Ekologiya Ta'limi</h1>
+            <p>AR/VR texnologiyasi bilan tabiiy fanlarni o'rganing</p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="stat-number" id="coursesCompleted">12</span>
+                    <span class="stat-label">Tugatilgan kurslar</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-number" id="totalXP">3,450</span>
+                    <span class="stat-label">Jami XP</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-number" id="certificates">4</span>
+                    <span class="stat-label">Sertifikatlar</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Categories -->
+        <section class="categories">
+            <h2>📖 Kurs Toifalari</h2>
+            <div class="category-grid">
+                <div class="category-card" onclick="loadCourses('ecology')">
+                    <div class="category-icon">🌱</div>
+                    <h3>Ekologiya</h3>
+                    <p>8 ta kurs</p>
+                </div>
+                <div class="category-card" onclick="loadCourses('biology')">
+                    <div class="category-icon">🧬</div>
+                    <h3>Biologiya</h3>
+                    <p>12 ta kurs</p>
+                </div>
+                <div class="category-card" onclick="loadCourses('chemistry')">
+                    <div class="category-icon">⚗️</div>
+                    <h3>Kimyo</h3>
+                    <p>10 ta kurs</p>
+                </div>
+                <div class="category-card" onclick="loadCourses('physics')">
+                    <div class="category-icon">⚛️</div>
+                    <h3>Fizika</h3>
+                    <p>9 ta kurs</p>
+                </div>
+                <div class="category-card" onclick="loadCourses('geography')">
+                    <div class="category-icon">🗺️</div>
+                    <h3>Geografiya</h3>
+                    <p>7 ta kurs</p>
+                </div>
+                <div class="category-card" onclick="loadCourses('ar-experiments')">
+                    <div class="category-icon">🥽</div>
+                    <h3>AR Tajribalar</h3>
+                    <p>15 ta tajriba</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Courses -->
+        <section class="featured-courses">
+            <h2>⭐ Mashhur Kurslar</h2>
+            <div class="courses-grid" id="coursesGrid">
+                <!-- JavaScript orqali to'ldiriladi -->
+            </div>
+        </section>
+
+        <!-- AR/VR Experiences -->
+        <section class="ar-section">
+            <h2>🥽 AR/VR Tajribalar</h2>
+            <div class="ar-grid">
+                <div class="ar-card" onclick="launchARExperience('photosynthesis')">
+                    <div class="ar-badge">AR</div>
+                    <img src="https://via.placeholder.com/400x250/2ecc71/ffffff?text=Fotosintez" alt="Fotosintez">
+                    <div class="ar-content">
+                        <h3>🌿 Fotosintez Jarayoni</h3>
+                        <p>O'simliklar qanday qilib yorug'likni energiyaga aylantiradi?</p>
+                        <div class="ar-meta">
+                            <span>⏱️ 10 daqiqa</span>
+                            <span>🎯 Oson</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ar-card" onclick="launchARExperience('water-cycle')">
+                    <div class="ar-badge">AR</div>
+                    <img src="https://via.placeholder.com/400x250/3498db/ffffff?text=Suv+Aylanishi" alt="Suv">
+                    <div class="ar-content">
+                        <h3>💧 Suv Aylanishi</h3>
+                        <p>Suvning tabiatdagi sirli sayohati</p>
+                        <div class="ar-meta">
+                            <span>⏱️ 8 daqiqa</span>
+                            <span>🎯 Oson</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ar-card" onclick="launchARExperience('volcano')">
+                    <div class="ar-badge">VR</div>
+                    <img src="https://via.placeholder.com/400x250/e74c3c/ffffff?text=Vulkan" alt="Vulkan">
+                    <div class="ar-content">
+                        <h3>🌋 Vulkan Portlashi</h3>
+                        <p>Vulkanlar qanday hosil bo'ladi va portlaydi?</p>
+                        <div class="ar-meta">
+                            <span>⏱️ 15 daqiqa</span>
+                            <span>🎯 O'rta</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ar-card" onclick="launchARExperience('solar-system')">
+                    <div class="ar-badge">VR</div>
+                    <img src="https://via.placeholder.com/400x250/9b59b6/ffffff?text=Quyosh+Tizimi" alt="Quyosh">
+                    <div class="ar-content">
+                        <h3>🌌 Quyosh Tizimi</h3>
+                        <p>Sayyoralar orasida virtual sayohat</p>
+                        <div class="ar-meta">
+                            <span>⏱️ 20 daqiqa</span>
+                            <span>🎯 Qiyin</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ar-card" onclick="launchARExperience('dinosaurs')">
+                    <div class="ar-badge">AR</div>
+                    <img src="https://via.placeholder.com/400x250/27ae60/ffffff?text=Dinozavrlar" alt="Dino">
+                    <div class="ar-content">
+                        <h3>🦕 Dinozavrlar Davri</h3>
+                        <p>Yura davridagi hayvonlar dunyosi</p>
+                        <div class="ar-meta">
+                            <span>⏱️ 12 daqiqa</span>
+                            <span>🎯 O'rta</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ar-card" onclick="launchARExperience('human-body')">
+                    <div class="ar-badge">AR</div>
+                    <img src="https://via.placeholder.com/400x250/e67e22/ffffff?text=Inson+Tanasi" alt="Tana">
+                    <div class="ar-content">
+                        <h3>🫀 Inson Tanasi</h3>
+                        <p>Organlarimiz qanday ishlaydi?</p>
+                        <div class="ar-meta">
+                            <span>⏱️ 18 daqiqa</span>
+                            <span>🎯 O'rta</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Quizzes -->
+        <section class="quiz-section">
+            <h2>🎮 Interaktiv Testlar</h2>
+            <div class="quiz-grid">
+                <div class="quiz-card" onclick="startQuiz('ecology-basics')">
+                    <div class="quiz-icon">🌍</div>
+                    <h3>Ekologiya Asoslari</h3>
+                    <div class="quiz-info">
+                        <span>📝 20 savol</span>
+                        <span>⏱️ 15 daqiqa</span>
+                        <span>⭐ 100 XP</span>
+                    </div>
+                    <div class="quiz-progress">
+                        <div class="quiz-bar" style="width: 0%"></div>
+                    </div>
+                    <button class="quiz-btn">Boshlash</button>
+                </div>
+
+                <div class="quiz-card completed" onclick="startQuiz('climate-change')">
+                    <div class="quiz-icon">🌡️</div>
+                    <h3>Iqlim O'zgarishi</h3>
+                    <div class="quiz-info">
+                        <span>📝 15 savol</span>
+                        <span>⏱️ 12 daqiqa</span>
+                        <span>⭐ 80 XP</span>
+                    </div>
+                    <div class="quiz-progress">
+                        <div class="quiz-bar completed" style="width: 100%"></div>
+                    </div>
+                    <button class="quiz-btn">Qayta Topshirish</button>
+                </div>
+
+                <div class="quiz-card" onclick="startQuiz('biodiversity')">
+                    <div class="quiz-icon">🦋</div>
+                    <h3>Bioturlilik</h3>
+                    <div class="quiz-info">
+                        <span>📝 25 savol</span>
+                        <span>⏱️ 20 daqiqa</span>
+                        <span>⭐ 150 XP</span>
+                    </div>
+                    <div class="quiz-progress">
+                        <div class="quiz-bar" style="width: 45%"></div>
+                    </div>
+                    <button class="quiz-btn">Davom Ettirish</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leaderboard -->
+        <section class="leaderboard">
+            <h2>🏆 Eng Yaxshi O'quvchilar</h2>
+            <div class="leaderboard-tabs">
+                <button class="tab-btn active" onclick="showLeaderboard('weekly')">Haftalik</button>
+                <button class="tab-btn" onclick="showLeaderboard('monthly')">Oylik</button>
+                <button class="tab-btn" onclick="showLeaderboard('all-time')">Barcha Vaqt</button>
+            </div>
+            <div id="leaderboardList" class="leaderboard-list">
+                <!-- JavaScript orqali to'ldiriladi -->
+            </div>
+        </section>
+    </main>
+
+    <script src="js/education.js"></script>
+</body>
+
+</html>

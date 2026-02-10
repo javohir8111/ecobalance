@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoBalance - Yashil Kelajak</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo">🌱 EcoBalance</div>
+        <nav>
+            <a href="plant-scanner.html">Skaner</a>
+            <a href="my-garden.html">Bog'im</a>
+            <a href="waste.html">Chiqindi</a>
+            <a href="education.html">Ta'lim</a>
+            <a href="dashboard.html">Dashboard</a>
+        </nav>
+        <div class="user-score">⭐ 1,250 ball</div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Yashil Odatlar – Yashil Kelajak</h1>
+            <p>Sun'iy intellekt yordamida ekologik madaniyatni rivojlantiring</p>
+            <button class="cta-btn" onclick="location.href='plant-scanner.html'">
+                📷 O'simlik skanerlash
+            </button>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🌳</div>
+                <div class="stat-number" id="totalTrees">0</div>
+                <div class="stat-label">Ekkan daraxtlarim</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💨</div>
+                <div class="stat-number" id="co2Saved">0 kg</div>
+                <div class="stat-label">Yutilgan CO₂</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">♻️</div>
+                <div class="stat-number" id="wasteRecycled">0%</div>
+                <div class="stat-label">Saralangan chiqindi</div>
+            </div>
+        </section>
+
+        <section class="quick-actions">
+            <h2>Tezkor harakatlar</h2>
+            <div class="action-cards">
+                <div class="action-card" onclick="location.href='plant-scanner.html'">
+                    <span class="action-icon">🔍</span>
+                    <span>O'simlik aniqlash</span>
+                </div>
+                <div class="action-card" onclick="location.href='waste.html'">
+                    <span class="action-icon">🗑️</span>
+                    <span>Chiqindi saralash</span>
+                </div>
+                <div class="action-card" onclick="showEcoTip()">
+                    <span class="action-icon">💡</span>
+                    <span>Kunlik maslahat</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 EcoBalance - Barcha huquqlar himoyalangan</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chiqindi Skaneri - EcoBalance</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/scanner.css">
+</head>
+
+<body>
+    <header class="header">
+        <button onclick="location.href='waste.html'" class="back-btn">← Orqaga</button>
+        <div class="logo">📷 Chiqindi Skaneri</div>
+    </header>
+
+    <main class="scanner-container">
+        <div class="scanner-guide">
+            <h3>📋 Qanday ishlaydi?</h3>
+            <ol>
+                <li>Chiqindi savatingizni suratga oling</li>
+                <li>AI chiqindi turlarini aniqlaydi</li>
+                <li>Saralash bo'yicha maslahat olasiz</li>
+                <li>Ballar va mukofotlar qo'lga kiriting!</li>
+            </ol>
+        </div>
+
+        <div class="camera-wrapper">
+            <video id="wasteCamera" autoplay playsinline></video>
+            <canvas id="wasteSnapshot" style="display:none;"></canvas>
+
+            <div class="camera-overlay">
+                <div class="scan-grid">
+                    <div class="grid-line"></div>
+                    <div class="grid-line"></div>
+                    <div class="grid-line"></div>
+                    <div class="grid-line"></div>
+                </div>
+                <p class="scan-text">Chiqindilarni ko'rinishga joylashtiring</p>
+            </div>
+        </div>
+
+        <div class="scan-controls">
+            <button id="wasteCaptureBtn" class="scan-btn">
+                📸 Skaner
+            </button>
+        </div>
+
+        <div id="wasteResults" class="waste-results" style="display:none;">
+            <!-- JavaScript orqali to'ldiriladi -->
+        </div>
+    </main>
+
+    <script src="js/waste-scanner.js"></script>
+</body>
+
+</html>

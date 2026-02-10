@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chiqindi Saralash - EcoBalance</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/waste.css">
+</head>
+
+<body>
+    <header class="header">
+        <button onclick="location.href='index.html'" class="back-btn">← Bosh sahifa</button>
+        <div class="logo">♻️ Chiqindi Saralash</div>
+        <div class="user-rating">
+            <span class="rating-badge">A+</span>
+        </div>
+    </header>
+
+    <main class="waste-container">
+        <!-- Haftalik Progress -->
+        <section class="weekly-progress">
+            <h2>📊 Haftalik Natijangiz</h2>
+            <div class="progress-ring">
+                <svg width="200" height="200">
+                    <circle cx="100" cy="100" r="80" class="progress-bg"/>
+                    <circle cx="100" cy="100" r="80" class="progress-bar" 
+                            id="weeklyProgress" 
+                            style="stroke-dasharray: 502; stroke-dashoffset: 251;"/>
+                </svg>
+                <div class="progress-text">
+                    <span class="progress-value" id="weeklyPercentage">50%</span>
+                    <span class="progress-label">saralangan</span>
+                </div>
+            </div>
+            <div class="weekly-stats">
+                <div class="stat-mini">
+                    <span class="stat-icon">📅</span>
+                    <span class="stat-value" id="daysActive">5</span>
+                    <span class="stat-label">kun faol</span>
+                </div>
+                <div class="stat-mini">
+                    <span class="stat-icon">⚡</span>
+                    <span class="stat-value" id="currentStreak">12</span>
+                    <span class="stat-label">kun ketma-ket</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="waste-actions">
+            <h2>🎯 Bugungi Vazifalar</h2>
+            <div class="action-grid">
+                <button class="action-btn primary" onclick="location.href='waste-scanner.html'">
+                    <span class="btn-icon">📷</span>
+                    <span class="btn-text">Chiqindi skanerlash</span>
+                    <span class="btn-badge">+20 ball</span>
+                </button>
+
+                <button class="action-btn secondary" onclick="showVoiceInput()">
+                    <span class="btn-icon">🎤</span>
+                    <span class="btn-text">Ovozli kirish</span>
+                    <span class="btn-badge">+15 ball</span>
+                </button>
+
+                <button class="action-btn tertiary" onclick="location.href='waste-log.html'">
+                    <span class="btn-icon">📝</span>
+                    <span class="btn-text">Qo'lda kiritish</span>
+                    <span class="btn-badge">+10 ball</span>
+                </button>
+
+                <button class="action-btn info" onclick="showWasteGuide()">
+                    <span class="btn-icon">📚</span>
+                    <span class="btn-text">Saralash qo'llanmasi</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Chiqindi Tarixchilik -->
+        <section class="waste-history">
+            <h2>📅 Oxirgi Yozuvlar</h2>
+            <div id="historyList" class="history-list">
+                <!-- JavaScript orqali to'ldiriladi -->
+            </div>
+        </section>
+
+        <!-- Mahalla Reytingi -->
+        <section class="neighborhood-ranking">
+            <h2>🏆 Mahallalar Reytingi</h2>
+            <div class="ranking-toggle">
+                <button class="toggle-btn active" onclick="showRanking('daily')">Bugungi</button>
+                <button class="toggle-btn" onclick="showRanking('weekly')">Haftalik</button>
+                <button class="toggle-btn" onclick="showRanking('monthly')">Oylik</button>
+            </div>
+            <div id="rankingList" class="ranking-list">
+                <!-- JavaScript orqali to'ldiriladi -->
+            </div>
+        </section>
+
+        <!-- Rewards Section -->
+        <section class="rewards">
+            <h2>🎁 Sizning Mukofotlaringiz</h2>
+            <div class="rewards-balance">
+                <div class="balance-card">
+                    <span class="balance-icon">⭐</span>
+                    <div class="balance-info">
+                        <span class="balance-value" id="totalPoints">1,250</span>
+                        <span class="balance-label">jami ballar</span>
+                    </div>
+                </div>
+                <div class="balance-card">
+                    <span class="balance-icon">🎟️</span>
+                    <div class="balance-info">
+                        <span class="balance-value" id="availableCoupons">3</span>
+                        <span class="balance-label">chegirmalar</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="available-rewards" id="rewardsList">
+                <!-- JavaScript orqali to'ldiriladi -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Voice Input Modal -->
+    <div id="voiceModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeVoiceModal()">&times;</span>
+            <h2>🎤 Ovozli Kirish</h2>
+            <div class="voice-visualizer">
+                <div class="wave-container">
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                </div>
+            </div>
+            <p class="voice-instruction">Chiqindilaringizni ayting...</p>
+            <p class="voice-example">Misol: "Bugun 3 ta plastik shisha, 1 kg qog'oz chiqdi"</p>
+            <button id="startVoiceBtn" class="voice-btn" onclick="startVoiceRecognition()">
+                🎙️ Boshlash
+            </button>
+            <div id="voiceResult" class="voice-result"></div>
+        </div>
+    </div>
+
+    <script src="js/waste.js"></script>
+</body>
+
+</html>

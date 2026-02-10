@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Tajriba - EcoBalance</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/ar-viewer.css">
+    <!-- A-Frame for AR -->
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+</head>
+
+<body>
+    <header class="ar-header">
+        <button onclick="exitAR()" class="exit-btn">✕ Chiqish</button>
+        <div class="ar-title" id="arTitle">AR Tajriba</div>
+        <button onclick="toggleInfo()" class="info-btn">ℹ️</button>
+    </header>
+
+    <!-- AR Scene -->
+    <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;" vr-mode-ui="enabled: false">
+        <!-- Yorug'lik -->
+        <a-light type="ambient" color="#fff" intensity="0.5"></a-light>
+        <a-light type="directional" position="1 1 1" intensity="0.8"></a-light>
+
+        <!-- Fotosintez modeli -->
+        <a-marker preset="hiro" id="marker">
+            <!-- O'simlik (oddiy model) -->
+            <a-box position="0 0.5 0" color="#2ecc71" animation="property: rotation; to: 0 360 0; loop: true; dur: 10000">
+                <a-text value="O'simlik" align="center" position="0 1 0" scale="2 2 2" color="#fff"></a-text>
+            </a-box>
+
+            <!-- Quyosh nurlari -->
+            <a-sphere position="0 2 0" radius="0.3" color="#f39c12" opacity="0.8">
+                <a-text value="Quyosh" align="center" position="0 0.5 0" scale="1.5 1.5 1.5" color="#fff"></a-text>
+            </a-sphere>
+
+            <!-- CO2 -->
+            <a-sphere position="-1 0.5 0" radius="0.2" color="#e74c3c" opacity="0.7">
+                <a-text value="CO₂" align="center" position="0 0.3 0" scale="1 1 1" color="#fff"></a-text>
+            </a-sphere>
+
+            <!-- O2 -->
+            <a-sphere position="1 0.5 0" radius="0.2" color="#3498db" opacity="0.7">
+                <a-text value="O₂" align="center" position="0 0.3 0" scale="1 1 1" color="#fff"></a-text>
+            </a-sphere>
+        </a-marker>
+
+        <!-- Kamera -->
+        <a-entity camera></a-entity>
+    </a-scene>
+
+    <!-- Info Panel -->
+    <div id="infoPanel" class="info-panel">
+        <h3>🌿 Fotosintez Jarayoni</h3>
+        <p>O'simliklar quyosh nuridan foydalanib, karbonat angidrid (CO₂) va suvdan (H₂O) glyukoza va kislorod (O₂) hosil qiladi.</p>
+
+        <h4>Formulasi:</h4>
+        <p style="background: #f0f0f0; padding: 1rem; border-radius: 10px; font-family: monospace;">
+            6CO₂ + 6H₂O + yorug'lik → C₆H₁₂O₆ + 6O₂
+        </p>
+
+        <h4>Qiziqarli faktlar:</h4>
+        <ul>
+            <li>🌳 Bitta daraxt kuniga 118 kg CO₂ ni yutadi</li>
+            <li>💨 4 kishi uchun yetarli kislorod ishlab chiqaradi</li>
+            <li>🌍 Er yuzidagi kislorodning 70%i okean o'simliklaridan</li>
+        </ul>
+    </div>
+
+    <!-- Instructions -->
+    <div class="ar-instructions">
+        <p>📷 Kamerani QR kod yoki rasmga qarating</p>
+        <p>🔄 Telefoni harakatlantiring va modelni ko'ring</p>
+    </div>
+
+    <script src="js/ar-viewer.js"></script>
+</body>
+
+</html>

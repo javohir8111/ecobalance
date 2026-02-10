@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O'simlik Skaneri - EcoBalance</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/scanner.css">
+</head>
+
+<body>
+    <header class="header">
+        <button onclick="history.back()" class="back-btn">← Orqaga</button>
+        <div class="logo">🔍 O'simlik Skaneri</div>
+    </header>
+
+    <main class="scanner-container">
+        <div class="camera-wrapper">
+            <video id="camera" autoplay playsinline></video>
+            <canvas id="snapshot" style="display:none;"></canvas>
+
+            <div class="camera-overlay">
+                <div class="scan-frame"></div>
+                <p class="scan-instruction">O'simlikni ramka ichiga joylashtiring</p>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="captureBtn" class="capture-btn">📷 Skaner</button>
+            <input type="file" id="fileUpload" accept="image/*" style="display:none;">
+            <button onclick="document.getElementById('fileUpload').click()" class="upload-btn">
+                📁 Rasm yuklash
+            </button>
+        </div>
+
+        <div id="resultSection" class="result-section" style="display:none;">
+            <div class="result-card">
+                <img id="capturedImage" class="captured-img" alt="Скан">
+                <div class="plant-info">
+                    <h2 id="plantName">Aniqlanyapti...</h2>
+                    <div class="plant-details">
+                        <p><strong>🌍 Ilmiy nomi:</strong> <span id="scientificName">-</span></p>
+                        <p><strong>🏡 Oila:</strong> <span id="family">-</span></p>
+                        <p><strong>💧 Suvlash:</strong> <span id="watering">-</span></p>
+                        <p><strong>☀️ Yorug'lik:</strong> <span id="sunlight">-</span></p>
+                        <p><strong>🌡️ Harorat:</strong> <span id="temperature">-</span></p>
+                    </div>
+
+                    <div class="eco-impact">
+                        <h3>🌱 Ekologik Ta'siri:</h3>
+                        <div class="impact-stats">
+                            <div class="impact-item">
+                                <span class="impact-icon">💨</span>
+                                <span class="impact-value" id="co2Value">15 kg/yil</span>
+                                <span class="impact-label">CO₂ yutilishi</span>
+                            </div>
+                            <div class="impact-item">
+                                <span class="impact-icon">💧</span>
+                                <span class="impact-value" id="oxygenValue">40 kg/yil</span>
+                                <span class="impact-label">Kislorod ishlab chiqarish</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="add-garden-btn" onclick="addToGarden()">
+                        ➕ Bog'imga qo'shish
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/scanner.js"></script>
+</body>
+
+</html>

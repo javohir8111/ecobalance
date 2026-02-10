@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoBalance Dashboard - Davlat Monitoring Tizimi</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-dash">🌍 EcoBalance</div>
+            <div class="admin-badge">Admin Panel</div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#overview" class="nav-item active" onclick="showSection('overview')">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Umumiy Ko'rinish</span>
+            </a>
+            <a href="#regions" class="nav-item" onclick="showSection('regions')">
+                <span class="nav-icon">🗺️</span>
+                <span class="nav-text">Hududlar</span>
+            </a>
+            <a href="#waste-analytics" class="nav-item" onclick="showSection('waste-analytics')">
+                <span class="nav-icon">♻️</span>
+                <span class="nav-text">Chiqindi Tahlili</span>
+            </a>
+            <a href="#eco-behavior" class="nav-item" onclick="showSection('eco-behavior')">
+                <span class="nav-icon">🌱</span>
+                <span class="nav-text">Ekologik Xulq-atvor</span>
+            </a>
+            <a href="#education" class="nav-item" onclick="showSection('education')">
+                <span class="nav-icon">📚</span>
+                <span class="nav-text">Ta'lim Monitoring</span>
+            </a>
+            <a href="#citizens" class="nav-item" onclick="showSection('citizens')">
+                <span class="nav-icon">👥</span>
+                <span class="nav-text">Aholi Faolligi</span>
+            </a>
+            <a href="#reports" class="nav-item" onclick="showSection('reports')">
+                <span class="nav-icon">📄</span>
+                <span class="nav-text">Hisobotlar</span>
+            </a>
+            <a href="#settings" class="nav-item" onclick="showSection('settings')">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Sozlamalar</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">👤</div>
+                <div class="user-info">
+                    <div class="user-name">Ekologiya Vazirligi</div>
+                    <div class="user-role">Administrator</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="page-title">
+                <h1 id="pageTitle">Umumiy Ko'rinish</h1>
+                <p class="page-subtitle">Respublika bo'yicha ekologik monitoring</p>
+            </div>
+
+            <div class="top-actions">
+                <div class="date-range-picker">
+                    <select id="dateRange" onchange="updateDateRange()">
+                        <option value="today">Bugun</option>
+                        <option value="week" selected>Hafta</option>
+                        <option value="month">Oy</option>
+                        <option value="quarter">Chorak</option>
+                        <option value="year">Yil</option>
+                        <option value="custom">Boshqa davr</option>
+                    </select>
+                </div>
+
+                <button class="btn-primary" onclick="exportReport()">
+                    📥 Hisobotni Yuklash
+                </button>
+
+                <button class="btn-refresh" onclick="refreshData()">
+                    🔄 Yangilash
+                </button>
+            </div>
+        </header>
+
+        <!-- SECTION 1: OVERVIEW -->
+        <section id="overview" class="dashboard-section active">
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card green">
+                    <div class="kpi-icon">👥</div>
+                    <div class="kpi-content">
+                        <div class="kpi-label">Faol Foydalanuvchilar</div>
+                        <div class="kpi-value" id="activeUsers">284,523</div>
+                        <div class="kpi-change positive">+12.5% <span>o'tgan oyga nisbatan</span></div>
+                    </div>
+                </div>
+
+                <div class="kpi-card blue">
+                    <div class="kpi-icon">♻️</div>
+                    <div class="kpi-content">
+                        <div class="kpi-label">Saralangan Chiqindi</div>
+                        <div class="kpi-value" id="wasteRecycled">12,847 t</div>
+                        <div class="kpi-change positive">+8.3% <span>o'tgan oyga nisbatan</span></div>
+                    </div>
+                </div>
+
+                <div class="kpi-card orange">
+                    <div class="kpi-icon">🌳</div>
+                    <div class="kpi-content">
+                        <div class="kpi-label">Ekilgan Daraxtlar</div>
+                        <div class="kpi-value" id="treesPlanted">45,892</div>
+                        <div class="kpi-change positive">+15.7% <span>o'tgan oyga nisbatan</span></div>
+                    </div>
+                </div>
+
+                <div class="kpi-card purple">
+                    <div class="kpi-icon">💨</div>
+                    <div class="kpi-content">
+                        <div class="kpi-label">CO₂ Kamayishi</div>
+                        <div class="kpi-value" id="co2Reduced">2,456 t</div>
+                        <div class="kpi-change positive">+9.2% <span>o'tgan oyga nisbatan</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row 1 -->
+            <div class="charts-row">
+                <div class="chart-card large">
+                    <div class="chart-header">
+                        <h3>📈 Foydalanuvchilar Dinamikasi</h3>
+                        <div class="chart-legend">
+                            <span class="legend-item"><span class="dot blue"></span> Kunlik</span>
+                            <span class="legend-item"><span class="dot green"></span> Faol</span>
+                        </div>
+                    </div>
+                    <canvas id="usersChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>🗺️ Hududlar bo'yicha taqsimot</h3>
+                    </div>
+                    <canvas id="regionsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Charts Row 2 -->
+            <div class="charts-row">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>♻️ Chiqindi Turlari</h3>
+                    </div>
+                    <canvas id="wasteTypesChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>📚 Ta'lim Platformasi</h3>
+                    </div>
+                    <canvas id="educationChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>🎯 Ekologik Faollik Reytingi</h3>
+                    </div>
+                    <div class="rating-list">
+                        <div class="rating-item">
+                            <span class="rank gold">1</span>
+                            <span class="region-name">Toshkent shahri</span>
+                            <div class="rating-bar">
+                                <div class="rating-fill" style="width: 95%"></div>
+                            </div>
+                            <span class="rating-score">95/100</span>
+                        </div>
+                        <div class="rating-item">
+                            <span class="rank silver">2</span>
+                            <span class="region-name">Samarqand viloyati</span>
+                            <div class="rating-bar">
+                                <div class="rating-fill" style="width: 88%"></div>
+                            </div>
+                            <span class="rating-score">88/100</span>
+                        </div>
+                        <div class="rating-item">
+                            <span class="rank bronze">3</span>
+                            <span class="region-name">Farg'ona viloyati</span>
+                            <div class="rating-bar">
+                                <div class="rating-fill" style="width: 82%"></div>
+                            </div>
+                            <span class="rating-score">82/100</span>
+                        </div>
+                        <div class="rating-item">
+                            <span class="rank">4</span>
+                            <span class="region-name">Andijon viloyati</span>
+                            <div class="rating-bar">
+                                <div class="rating-fill" style="width: 76%"></div>
+                            </div>
+                            <span class="rating-score">76/100</span>
+                        </div>
+                        <div class="rating-item">
+                            <span class="rank">5</span>
+                            <span class="region-name">Namangan viloyati</span>
+                            <div class="rating-bar">
+                                <div class="rating-fill" style="width: 71%"></div>
+                            </div>
+                            <span class="rating-score">71/100</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-time Activity Feed -->
+            <div class="activity-section">
+                <h2>⚡ Jonli Faollik</h2>
+                <div class="activity-feed" id="activityFeed">
+                    <!-- JavaScript orqali to'ldiriladi -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: REGIONS -->
+        <section id="regions" class="dashboard-section">
+            <div class="section-header">
+                <h2>🗺️ Hududlar bo'yicha batafsil tahlil</h2>
+                <div class="region-filters">
+                    <select id="regionSelect" onchange="loadRegionData()">
+                        <option value="all">Barcha hududlar</option>
+                        <option value="tashkent-city">Toshkent shahri</option>
+                        <option value="tashkent">Toshkent viloyati</option>
+                        <option value="samarkand">Samarqand viloyati</option>
+                        <option value="fergana">Farg'ona viloyati</option>
+                        <option value="andijan">Andijon viloyati</option>
+                        <option value="namangan">Namangan viloyati</option>
+                        <option value="bukhara">Buxoro viloyati</option>
+                        <option value="kashkadarya">Qashqadaryo viloyati</option>
+                        <option value="surkhandarya">Surxondaryo viloyati</option>
+                        <option value="jizzakh">Jizzax viloyati</option>
+                        <option value="sirdarya">Sirdaryo viloyati</option>
+                        <option value="navoiy">Navoiy viloyati</option>
+                        <option value="khorezm">Xorazm viloyati</option>
+                        <option value="karakalpakstan">Qoraqalpog'iston</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Region Map -->
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <h3>🗺️ Interaktiv Xarita</h3>
+                    <p>Hududlarni tanlang va batafsil ma'lumot ko'ring</p>
+                    <!-- Real loyihada Google Maps yoki Leaflet.js -->
+                    <svg viewBox="0 0 800 600" class="uzbekistan-map">
+                        <!-- Oddiy SVG xarita placeholder -->
+                        <rect x="100" y="100" width="600" height="400" fill="#e8f5e9" stroke="#2ecc71" stroke-width="2" rx="10"/>
+                        <text x="400" y="300" text-anchor="middle" fill="#27ae60" font-size="24">
+                            O'zbekiston Xaritasi
+                        </text>
+                        <text x="400" y="340" text-anchor="middle" fill="#666" font-size="14">
+                            (Interaktiv versiya uchun mapping library kerak)
+                        </text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Region Comparison Table -->
+            <div class="table-card">
+                <h3>📊 Hududlar Taqqoslash Jadvali</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Hudud</th>
+                                <th>Aholi soni</th>
+                                <th>Faol foydalanuvchilar</th>
+                                <th>Qamrov (%)</th>
+                                <th>Saralangan chiqindi (t)</th>
+                                <th>Ekilgan daraxtlar</th>
+                                <th>Reyting</th>
+                            </tr>
+                        </thead>
+                        <tbody id="regionsTableBody">
+                            <!-- JavaScript orqali to'ldiriladi -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: WASTE ANALYTICS -->
+        <section id="waste-analytics" class="dashboard-section">
+            <div class="section-header">
+                <h2>♻️ Chiqindilarni Saralash Tahlili</h2>
+            </div>
+
+            <!-- Waste Stats -->
+            <div class="waste-stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🥤</div>
+                    <div class="stat-info">
+                        <div class="stat-label">Plastik</div>
+                        <div class="stat-value">4,256 t</div>
+                        <div class="stat-percent">33.1%</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📄</div>
+                    <div class="stat-info">
+                        <div class="stat-label">Qog'oz</div>
+                        <div class="stat-value">3,145 t</div>
+                        <div class="stat-percent">24.5%</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🍾</div>
+                    <div class="stat-info">
+                        <div class="stat-label">Shisha</div>
+                        <div class="stat-value">2,892 t</div>
+                        <div class="stat-percent">22.5%</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🥫</div>
+                    <div class="stat-info">
+                        <div class="stat-label">Metall</div>
+                        <div class="stat-value">1,658 t</div>
+                        <div class="stat-percent">12.9%</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🍎</div>
+                    <div class="stat-info">
+                        <div class="stat-label">Organik</div>
+                        <div class="stat-value">896 t</div>
+                        <div class="stat-percent">7.0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Waste Trends -->
+            <div class="chart-card large">
+                <div class="chart-header">
+                    <h3>📊 Chiqindi Saralash Tendentsiyasi</h3>
+                    <div class="chart-controls">
+                        <button class="chart-btn active" onclick="setWasteChartPeriod('week')">Hafta</button>
+                        <button class="chart-btn" onclick="setWasteChartPeriod('month')">Oy</button>
+                        <button class="chart-btn" onclick="setWasteChartPeriod('year')">Yil</button>
+                    </div>
+                </div>
+                <canvas id="wasteTrendsChart"></canvas>
+            </div>
+
+            <!-- Waste Collection Points -->
+            <div class="collection-points">
+                <h3>📍 Chiqindi Yig'ish Punktlari</h3>
+                <div class="points-grid">
+                    <div class="point-card">
+                        <div class="point-status active"></div>
+                        <h4>Chilonzor tumani</h4>
+                        <p>45 ta konteyner</p>
+                        <p class="point-capacity">To'lganlik: 67%</p>
+                    </div>
+                    <div class="point-card">
+                        <div class="point-status warning"></div>
+                        <h4>Yunusobod tumani</h4>
+                        <p>38 ta konteyner</p>
+                        <p class="point-capacity warning">To'lganlik: 89%</p>
+                    </div>
+                    <div class="point-card">
+                        <div class="point-status active"></div>
+                        <h4>Mirzo Ulug'bek</h4>
+                        <p>52 ta konteyner</p>
+                        <p class="point-capacity">To'lganlik: 54%</p>
+                    </div>
+                    <div class="point-card">
+                        <div class="point-status critical"></div>
+                        <h4>Yakkasaroy tumani</h4>
+                        <p>41 ta konteyner</p>
+                        <p class="point-capacity critical">To'lganlik: 95%</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: ECO BEHAVIOR -->
+        <section id="eco-behavior" class="dashboard-section">
+            <div class="section-header">
+                <h2>🌱 Aholining Ekologik Xulq-atvori</h2>
+            </div>
+
+            <!-- Behavior Metrics -->
+            <div class="behavior-grid">
+                <div class="behavior-card">
+                    <h3>🚶 Transport Tanlovi</h3>
+                    <canvas id="transportChart"></canvas>
+                    <div class="behavior-insights">
+                        <p>✅ Jamoat transportidan foydalanish +18%</p>
+                        <p>✅ Velosiped foydalanish +25%</p>
+                        <p>⚠️ Shaxsiy avtomobil -12%</p>
+                    </div>
+                </div>
+
+                <div class="behavior-card">
+                    <h3>💡 Energiya Tejash</h3>
+                    <canvas id="energyChart"></canvas>
+                    <div class="behavior-insights">
+                        <p>✅ LED lampochkalar o'rnatish +34%</p>
+                        <p>✅ Quyosh panellari +8%</p>
+                        <p>✅ Energiya tejamkor texnika +22%</p>
+                    </div>
+                </div>
+
+                <div class="behavior-card">
+                    <h3>💧 Suv Iste'moli</h3>
+                    <canvas id="waterChart"></canvas>
+                    <div class="behavior-insights">
+                        <p>✅ O'rtacha iste'mol -15%</p>
+                        <p>✅ Suv tejash moslamalari +28%</p>
+                        <p>✅ Yomg'ir suvi yig'ish +12%</p>
+                    </div>
+                </div>
+
+                <div class="behavior-card">
+                    <h3>🛒 Xarid Odatlari</h3>
+                    <canvas id="shoppingChart"></canvas>
+                    <div class="behavior-insights">
+                        <p>✅ Qayta foydalaniladigan sumkalar +45%</p>
+                        <p>✅ Mahalliy mahsulotlar +31%</p>
+                        <p>✅ Ekologik mahsulotlar +27%</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Behavior Trends -->
+            <div class="chart-card large">
+                <div class="chart-header">
+                    <h3>📈 Ekologik Ong Rivojlanishi</h3>
+                </div>
+                <canvas id="behaviorTrendsChart"></canvas>
+            </div>
+        </section>
+
+        <!-- SECTION 5: EDUCATION -->
+        <section id="education" class="dashboard-section">
+            <div class="section-header">
+                <h2>📚 Ta'lim Platformasi Monitoringi</h2>
+            </div>
+
+            <!-- Education Stats -->
+            <div class="edu-stats-grid">
+                <div class="edu-stat-card">
+                    <div class="edu-icon">🏫</div>
+                    <div class="edu-number">1,847</div>
+                    <div class="edu-label">Maktablar</div>
+                </div>
+                <div class="edu-stat-card">
+                    <div class="edu-icon">👨‍🎓</div>
+                    <div class="edu-number">156,429</div>
+                    <div class="edu-label">O'quvchilar</div>
+                </div>
+                <div class="edu-stat-card">
+                    <div class="edu-icon">📖</div>
+                    <div class="edu-number">89</div>
+                    <div class="edu-label">Kurslar</div>
+                </div>
+                <div class="edu-stat-card">
+                    <div class="edu-icon">🎓</div>
+                    <div class="edu-number">42,156</div>
+                    <div class="edu-label">Sertifikatlar</div>
+                </div>
+            </div>
+
+            <!-- Course Completion -->
+            <div class="charts-row">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>📊 Kurslarni Tugatish</h3>
+                    </div>
+                    <canvas id="courseCompletionChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>🥽 AR/VR Tajribalar</h3>
+                    </div>
+                    <canvas id="arExperiencesChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Top Schools -->
+            <div class="table-card">
+                <h3>🏆 Eng Faol Maktablar</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>O'rin</th>
+                                <th>Maktab</th>
+                                <th>Hudud</th>
+                                <th>O'quvchilar</th>
+                                <th>Faol foydalanuvchilar</th>
+                                <th>Tugatilgan kurslar</th>
+                                <th>O'rtacha ball</th>
+                            </tr>
+                        </thead>
+                        <tbody id="schoolsTableBody">
+                            <!-- JavaScript orqali to'ldiriladi -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: CITIZENS -->
+        <section id="citizens" class="dashboard-section">
+            <div class="section-header">
+                <h2>👥 Aholi Faolligi va Ishtirok</h2>
+            </div>
+
+            <!-- Citizen Engagement -->
+            <div class="engagement-grid">
+                <div class="engagement-card">
+                    <h3>📅 Kunlik Faol Foydalanuvchilar (DAU)</h3>
+                    <div class="big-number">84,523</div>
+                    <canvas id="dauChart"></canvas>
+                </div>
+
+                <div class="engagement-card">
+                    <h3>📆 Oylik Faol Foydalanuvchilar (MAU)</h3>
+                    <div class="big-number">284,523</div>
+                    <canvas id="mauChart"></canvas>
+                </div>
+
+                <div class="engagement-card">
+                    <h3>⏱️ O'rtacha Foydalanish Vaqti</h3>
+                    <div class="big-number">12 daqiqa</div>
+                    <canvas id="sessionChart"></canvas>
+                </div>
+
+                <div class="engagement-card">
+                    <h3>🔄 Qaytish Darajasi (Retention)</h3>
+                    <div class="big-number">68%</div>
+                    <canvas id="retentionChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Age Demographics -->
+            <div class="charts-row">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>👤 Yosh Guruhlari</h3>
+                    </div>
+                    <canvas id="ageChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>⚧️ Jins Taqsimoti</h3>
+                    </div>
+                    <canvas id="genderChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>📱 Platforma Foydalanish</h3>
+                    </div>
+                    <canvas id="platformChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7: REPORTS -->
+        <section id="reports" class="dashboard-section">
+            <div class="section-header">
+                <h2>📄 Hisobotlar va Eksport</h2>
+            </div>
+
+            <!-- Report Templates -->
+            <div class="reports-grid">
+                <div class="report-card">
+                    <div class="report-icon">📊</div>
+                    <h3>Oylik Hisobot</h3>
+                    <p>Barcha ko'rsatkichlarning umumiy xulosasi</p>
+                    <button class="btn-download" onclick="downloadReport('monthly')">
+                        📥 Yuklab olish (PDF)
+                    </button>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon">🗺️</div>
+                    <h3>Hududiy Tahlil</h3>
+                    <p>Viloyatlar va tumanlar bo'yicha batafsil</p>
+                    <button class="btn-download" onclick="downloadReport('regional')">
+                        📥 Yuklab olish (Excel)
+                    </button>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon">♻️</div>
+                    <h3>Chiqindi Hisoboti</h3>
+                    <p>Saralash va qayta ishlash statistikasi</p>
+                    <button class="btn-download" onclick="downloadReport('waste')">
+                        📥 Yuklab olish (PDF)
+                    </button>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon">📚</div>
+                    <h3>Ta'lim Hisoboti</h3>
+                    <p>Maktablar va o'quvchilar faolligi</p>
+                    <button class="btn-download" onclick="downloadReport('education')">
+                        📥 Yuklab olish (Excel)
+                    </button>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon">👥</div>
+                    <h3>Aholi Faolligi</h3>
+                    <p>Demografiya va xulq-atvor tahlili</p>
+                    <button class="btn-download" onclick="downloadReport('citizens')">
+                        📥 Yuklab olish (PDF)
+                    </button>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon">⚙️</div>
+                    <h3>Maxsus Hisobot</h3>
+                    <p>O'zingiz tanlagan parametrlar</p>
+                    <button class="btn-download" onclick="openCustomReport()">
+                        🔧 Sozlash
+                    </button>
+                </div>
+            </div>
+
+            <!-- Report History -->
+            <div class="table-card">
+                <h3>📜 Yaratilgan Hisobotlar Tarixi</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Sana</th>
+                                <th>Hisobot turi</th>
+                                <th>Davr</th>
+                                <th>Yaratuvchi</th>
+                                <th>Fayl</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportHistoryBody">
+                            <tr>
+                                <td>10.02.2026</td>
+                                <td>Oylik Hisobot</td>
+                                <td>Yanvar 2026</td>
+                                <td>Ekologiya Vazirligi</td>
+                                <td><a href="#" class="download-link">📥 report_jan_2026.pdf</a></td>
+                            </tr>
+                            <tr>
+                                <td>03.02.2026</td>
+                                <td>Hududiy Tahlil</td>
+                                <td>2025 Yil</td>
+                                <td>Admin</td>
+                                <td><a href="#" class="download-link">📥 regional_2025.xlsx</a></td>
+                            </tr>
+                            <tr>
+                                <td>25.01.2026</td>
+                                <td>Chiqindi Hisoboti</td>
+                                <td>Q4 2025</td>
+                                <td>Ekologiya Vazirligi</td>
+                                <td><a href="#" class="download-link">📥 waste_q4_2025.pdf</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 8: SETTINGS -->
+        <section id="settings" class="dashboard-section">
+            <div class="section-header">
+                <h2>⚙️ Tizim Sozlamalari</h2>
+            </div>
+
+            <div class="settings-container">
+                <div class="settings-card">
+                    <h3>🔔 Bildirishnomalar</h3>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" checked>
+                            <span>Email bildirishnomalar</span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" checked>
+                            <span>Kunlik hisobotlar</span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox">
+                            <span>Favqulodda holatlar haqida SMS</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>🎨 Ko'rinish</h3>
+                    <div class="setting-item">
+                        <label>Rang sxemasi:</label>
+                        <select>
+                            <option>Yorug'</option>
+                            <option>Qorong'i</option>
+                            <option>Avtomatik</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>Til:</label>
+                        <select>
+                            <option selected>O'zbek</option>
+                            <option>Русский</option>
+                            <option>English</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>🔐 Xavfsizlik</h3>
+                    <button class="btn-secondary">Parolni o'zgartirish</button>
+                    <button class="btn-secondary">2FA sozlash</button>
+                    <button class="btn-secondary">Kirish tarixi</button>
+                </div>
+
+                <div class="settings-card">
+                    <h3>💾 Ma'lumotlar</h3>
+                    <button class="btn-secondary">Ma'lumotlarni eksport qilish</button>
+                    <button class="btn-secondary">Zaxira nusxa olish</button>
+                    <button class="btn-danger">Tozalash</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
